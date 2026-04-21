@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>YASH HOSTENGER | Ultimate Python Hosting Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- 3D CANVAS BACKGROUND -->
+    <!-- ============================================ -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ============================================ -->
+    <!-- CUSTOM CURSOR WITH TRAIL -->
+    <!-- ============================================ -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- ============================================ -->
+    <!-- PRELOADER -->
+    <!-- ============================================ -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="yh-logo-loader">
+                <span class="yh-letter">Y</span>
+                <span class="yh-letter">H</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p>Loading Experience...</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION -->
+    <!-- ============================================ -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="logo" data-aos="fade-right">
+                <div class="logo-3d">
+                    <span class="logo-y">Y</span>
+                    <span class="logo-h">H</span>
+                    <div class="logo-glow"></div>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">YASH</span>
+                    <span class="logo-sub">HOSTENGER</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="/" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                    <div class="nav-indicator"></div>
+                </a>
+                <a href="/dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-simple"></i>
+                    <span>Dashboard</span>
+                    <div class="nav-indicator"></div>
+                </a>
+                <a href="#" class="nav-link" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                    <span>Theme</span>
+                    <div class="nav-indicator"></div>
+                </a>
+                <a href="/profile.html" class="nav-link">
+                    <i class="fas fa-user-astronaut"></i>
+                    <span>Profile</span>
+                    <div class="nav-indicator"></div>
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+                <div class="telegram-contact">
+                    <a href="https://t.me/Yash_help_robot" target="_blank" class="telegram-btn">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+                <div class="mobile-menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================ -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Next-Gen Python Hosting Platform</span>
+            <i class="fas fa-bolt"></i>
+        </div>
+        
+        <h1 class="hero-title">
+            <span class="title-line">Deploy Python Projects</span>
+            <span class="gradient-text">In Nano Seconds</span>
+        </h1>
+        
+        <p class="hero-desc">
+            Experience the fastest, most reliable Python hosting with auto-dependencies, 
+            real-time logs, and 24/7 uptime. Built for developers, by developers.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn btn-primary btn-glow" id="scrollToUpload">
+                <i class="fas fa-rocket"></i>
+                Deploy Now
+                <div class="btn-glow-effect"></div>
+            </button>
+            <button class="btn btn-outline" onclick="location.href='/dashboard.html'">
+                <i class="fas fa-chart-line"></i>
+                View Dashboard
+            </button>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-card glass">
+                <div class="stat-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="projectsCount">0</span>
+                    <span class="stat-label">Projects Deployed</span>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="uptimeCount">99.9</span>
+                    <span class="stat-label">Uptime %</span>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="usersCount">500+</span>
+                    <span class="stat-label">Happy Developers</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <div class="arrow-down">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- DEPLOYMENT SECTION -->
+    <!-- ============================================ -->
+    <section class="deploy-section" id="deploySection">
+        <div class="section-header">
+            <h2>Start <span class="gradient-text">Deploying</span></h2>
+            <p>Three simple steps to launch your Python project</p>
+        </div>
+
+        <div class="deploy-container">
+            <!-- Step Indicator -->
+            <div class="step-progress">
+                <div class="step-item active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span>Upload</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span>Configure</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span>Deploy</span>
+                </div>
+            </div>
+
+            <!-- Upload Step -->
+            <div class="step-panel active" data-step="1">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drop your ZIP file here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept=".zip" hidden>
+                    <button class="btn btn-outline" id="browseBtn">
+                        <i class="fas fa-folder-open"></i>
+                        Choose File
+                    </button>
+                    <div class="upload-limits">
+                        <i class="fas fa-info-circle"></i>
+                        Max 100MB | Python 3.8+ | requirements.txt supported
+                    </div>
+                </div>
+
+                <div id="filePreview" class="file-preview hidden">
+                    <div class="preview-card">
+                        <div class="preview-icon">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <div class="preview-details">
+                            <span class="preview-name" id="fileName"></span>
+                            <span class="preview-size" id="fileSize"></span>
+                        </div>
+                        <button class="preview-remove" id="removeFile">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configure Step -->
+            <div class="step-panel" data-step="2">
+                <div class="config-grid">
+                    <div class="config-card">
+                        <label>
+                            <i class="fas fa-tag"></i>
+                            Project Name
+                        </label>
+                        <input type="text" id="projectName" placeholder="my-awesome-bot" class="input-field">
+                    </div>
+
+                    <div class="config-card">
+                        <label>
+                            <i class="fas fa-code"></i>
+                            Entry File
+                        </label>
+                        <select id="entryFile" class="input-field">
+                            <option value="auto">Auto-detect</option>
+                            <option value="bot.py">bot.py</option>
+                            <option value="main.py">main.py</option>
+                            <option value="app.py">app.py</option>
+                        </select>
+                    </div>
+
+                    <div class="config-card">
+                        <label>
+                            <i class="fas fa-microchip"></i>
+                            Resources
+                        </label>
+                        <div class="resource-selector">
+                            <div class="resource-card" data-ram="512">
+                                <i class="fas fa-microchip"></i>
+                                <strong>512MB</strong>
+                                <small>Basic</small>
+                            </div>
+                            <div class="resource-card" data-ram="1024">
+                                <i class="fas fa-microchip"></i>
+                                <strong>1GB</strong>
+                                <small>Pro</small>
+                            </div>
+                            <div class="resource-card" data-ram="2048">
+                                <i class="fas fa-microchip"></i>
+                                <strong>2GB</strong>
+                                <small>Ultra</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-card">
+                        <label>
+                            <i class="fas fa-sliders-h"></i>
+                            Advanced Options
+                        </label>
+                        <div class="toggle-group">
+                            <label class="toggle">
+                                <input type="checkbox" id="autoRestart" checked>
+                                <span class="toggle-slider"></span>
+                                <span>Auto-restart on crash</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox" id="envVars">
+                                <span class="toggle-slider"></span>
+                                <span>Add Environment Variables</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deploy Step -->
+            <div class="step-panel" data-step="3">
+                <div class="deploy-summary">
+                    <div class="summary-card">
+                        <i class="fas fa-file-archive"></i>
+                        <div>
+                            <span>Project ZIP</span>
+                            <strong id="summaryFile">-</strong>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-tag"></i>
+                        <div>
+                            <span>Project Name</span>
+                            <strong id="summaryName">-</strong>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-microchip"></i>
+                        <div>
+                            <span>RAM Allocation</span>
+                            <strong id="summaryRam">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="deployBtn">
+                    <i class="fas fa-rocket"></i>
+                    Deploy to YASH HOSTENGER
+                </button>
+
+                <div id="deployStatus" class="deploy-status hidden"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="step-nav">
+                <button class="btn btn-secondary" id="prevStep" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    Previous
+                </button>
+                <button class="btn btn-primary" id="nextStep">
+                    Next
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FEATURES SLIDER -->
+    <!-- ============================================ -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose <span class="gradient-text">YASH HOSTENGER</span></h2>
+            <p>Everything you need to deploy and scale your Python applications</p>
+        </div>
+
+        <div class="swiper features-slider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Deploy in seconds with our optimized infrastructure</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Enterprise Security</h3>
+                        <p>DDoS protection & SSL encryption included</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-terminal"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Live Logs</h3>
+                        <p>Real-time terminal output streaming</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Monitor CPU, RAM & request metrics</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Get help instantly via Telegram</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-infinity"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Unlimited Scaling</h3>
+                        <p>Scale your apps without limits</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PRICING SECTION -->
+    <!-- ============================================ -->
+    <section class="pricing-section">
+        <div class="section-header">
+            <h2>Choose Your <span class="gradient-text">Plan</span></h2>
+            <p>Flexible pricing for every developer</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card glass">
+                <div class="pricing-badge">Free Forever</div>
+                <div class="pricing-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Starter</h3>
+                <div class="pricing-price">
+                    <span class="currency">$</span>
+                    <span class="amount">0</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> 1 Active Project</li>
+                    <li><i class="fas fa-check"></i> 512MB RAM</li>
+                    <li><i class="fas fa-check"></i> 5GB Storage</li>
+                    <li><i class="fas fa-check"></i> Community Support</li>
+                    <li><i class="fas fa-times"></i> Custom Domain</li>
+                </ul>
+                <button class="btn btn-outline">Get Started</button>
+            </div>
+
+            <div class="pricing-card glass popular">
+                <div class="pricing-badge">Most Popular</div>
+                <div class="pricing-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Pro</h3>
+                <div class="pricing-price">
+                    <span class="currency">$</span>
+                    <span class="amount">9</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                    <li><i class="fas fa-check"></i> 2GB RAM</li>
+                    <li><i class="fas fa-check"></i> 50GB Storage</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Custom Domain</li>
+                </ul>
+                <button class="btn btn-primary">Choose Pro</button>
+            </div>
+
+            <div class="pricing-card glass">
+                <div class="pricing-badge">Best Value</div>
+                <div class="pricing-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Enterprise</h3>
+                <div class="pricing-price">
+                    <span class="currency">$</span>
+                    <span class="amount">29</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                    <li><i class="fas fa-check"></i> 8GB RAM</li>
+                    <li><i class="fas fa-check"></i> 200GB Storage</li>
+                    <li><i class="fas fa-check"></i> 24/7 Dedicated Support</li>
+                    <li><i class="fas fa-check"></i> Custom Domain + SSL</li>
+                </ul>
+                <button class="btn btn-outline">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- TESTIMONIALS -->
+    <!-- ============================================ -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What <span class="gradient-text">Developers</span> Say</h2>
+            <p>Trusted by 500+ developers worldwide</p>
+        </div>
+
+        <div class="testimonial-grid">
+            <div class="testimonial-card glass">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="User">
+                    <div class="avatar-status"></div>
+                </div>
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Best hosting platform I've ever used! Deployed my Telegram bot in under 30 seconds.</p>
+                    <h4>Rahul Sharma</h4>
+                    <span>Full Stack Developer</span>
+                </div>
+            </div>
+            <div class="testimonial-card glass">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="User">
+                    <div class="avatar-status"></div>
+                </div>
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left"></i>
+                    <p>The auto-dependency installation is a game changer. Saves me hours of work!</p>
+                    <h4>Priya Patel</h4>
+                    <span>AI Engineer</span>
+                </div>
+            </div>
+            <div class="testimonial-card glass">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="User">
+                    <div class="avatar-status"></div>
+                </div>
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Amazing support team. They helped me migrate my entire project in minutes!</p>
+                    <h4>Vikram Singh</h4>
+                    <span>DevOps Lead</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA SECTION -->
+    <!-- ============================================ -->
+    <section class="cta-section">
+        <div class="cta-content glass">
+            <h2>Ready to Deploy Your Python Project?</h2>
+            <p>Join the future of Python hosting today</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary btn-glow" id="ctaDeployBtn">
+                    <i class="fas fa-rocket"></i>
+                    Start Deploying
+                </button>
+                <a href="https://t.me/Yash_help_robot" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-telegram"></i>
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-y">Y</span>
+                    <span class="logo-h">H</span>
+                </div>
+                <h3>YASH HOSTENGER</h3>
+                <p>Ultimate Python Hosting Platform</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">API</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-group">
+                    <h4>Support</h4>
+                    <a href="https://t.me/Yash_help_robot" target="_blank">Telegram Support</a>
+                    <a href="#">Status</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Security</a>
+                    <a href="#">GDPR</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="https://t.me/Yash_help_robot" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+            <p>&copy; 2024 YASH HOSTENGER. All rights reserved. Made with <i class="fas fa-heart"></i> by Yash</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
